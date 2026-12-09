@@ -1,0 +1,14 @@
+# Select the robot using the same indices as Dig and Dump.
+int32 BRUNO_INDEX=0
+int32 FRONTLOADER_INDEX=1
+int32 GROUND_DRUM_INDEX=2
+int32 index
+
+# Target for both arms on the normalized position scale.
+# 0.0 is fully raised and 1.0 is fully lowered.
+float64 target_position
+---
+bool success
+---
+float64 front_position
+float64 back_position

@@ -43,6 +43,11 @@ autonomy_msgs/action/AutonomousActions
 - Result: `bool success`
 - Feedback: `string status`
 
+### `robot_action_interfaces`
+
+Shared types for robot operations, starting with
+[`robot_action_interfaces/action/RaiseArms`](src/robot_action_interfaces/README.md).
+
 ### `robot_control_msgs`
 
 Messages for the rover's arm and drum control and its overall operating state.
@@ -67,7 +72,7 @@ State constants in `RobotState` are:
 From the root of a sourced ROS 2 workspace:
 
 ```bash
-colcon build --packages-select teleop_msgs serial_msgs autonomy_msgs robot_control_msgs
+colcon build --packages-select teleop_msgs serial_msgs autonomy_msgs robot_control_msgs robot_action_interfaces
 source install/setup.bash
 ```
 
