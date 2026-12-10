@@ -64,6 +64,8 @@ State constants in `RobotState` are:
 - `DIG = 1`
 - `DUMP = 2`
 - `ESTOP = 3`
+- `NAVIGATION = 4`
+- `FULL_AUTO = 5`
 
 `state` defaults to `ESTOP`.
 
