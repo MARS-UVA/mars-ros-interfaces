@@ -1,0 +1,9 @@
+# Signed relative yaw in radians. Positive rotates counterclockwise.
+float64 angle
+---
+bool success
+# Signed yaw change measured from the start of the turn.
+float64 turned_angle
+string outcome
+---
+float64 turned_angle

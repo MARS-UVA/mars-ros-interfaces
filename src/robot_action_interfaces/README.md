@@ -6,6 +6,10 @@ Shared goal, result, and feedback types for robot-specific operations.
 Feedback reports each arm's position separately. ROSIDL generates the types
 used by action clients and servers.
 
+`Spin` takes a signed relative yaw in radians. Feedback and results report
+the measured yaw change so a mission can calculate a return turn. Its outcome
+is `SUCCEEDED`, `CANCELED`, `TIMED_OUT`, `STALLED`, or `ODOMETRY_LOST`.
+
 From the root of the ROS 2 Jazzy workspace:
 
 ```bash
