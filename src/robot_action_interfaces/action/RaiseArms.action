@@ -4,11 +4,11 @@ int32 FRONTLOADER_INDEX=1
 int32 GROUND_DRUM_INDEX=2
 int32 index
 
-# Target for both arms on the normalized position scale.
-# 0.0 is fully raised and 1.0 is fully lowered.
-float64 target_position
+# Normalized height for both arms. 1.0 is fully raised and 0.0 is fully lowered.
+float64 height 1.0
 ---
 bool success
 ---
+# Normalized actuator extension. 0.0 is fully retracted and 1.0 is fully extended.
 float64 front_position
 float64 back_position
