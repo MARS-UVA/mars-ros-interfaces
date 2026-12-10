@@ -1,9 +1,11 @@
-# Select relative rotation or absolute yaw in the configured odometry frame.
+# Select relative rotation or absolute yaw.
 int32 RELATIVE=0
 int32 ABSOLUTE=1
 int32 index
 # Angle in radians. Positive relative angles rotate counterclockwise.
 float64 angle
+# Absolute target frame. An empty frame uses the configured odometry frame.
+string frame_id
 ---
 bool success
 # Signed yaw change measured from the start of the turn.

@@ -11,10 +11,12 @@ in seconds, and a positive normalized speed (default 1.0). Its result reports
 success and its feedback reports the current phase.
 
 `Spin` takes an angle in radians. Set `index: 0` for a relative turn or
-`index: 1` for an absolute yaw target in the worker's odometry frame.
+`index: 1` for an absolute yaw target. For absolute goals, set `frame_id`
+to the target frame or leave it empty to use the worker's odometry frame.
 Absolute turns take the shortest path. Feedback and results report
 the measured yaw change so a mission can calculate a return turn. Its outcome
-is `SUCCEEDED`, `CANCELED`, `TIMED_OUT`, `STALLED`, or `ODOMETRY_LOST`.
+is `SUCCEEDED`, `CANCELED`, `TIMED_OUT`, `STALLED`, `ODOMETRY_LOST`, or
+`FRAME_UNAVAILABLE`.
 
 From the root of the ROS 2 Jazzy workspace:
 
