@@ -1,4 +1,8 @@
-# Signed relative yaw in radians. Positive rotates counterclockwise.
+# Select relative rotation or absolute yaw in the configured odometry frame.
+int32 RELATIVE=0
+int32 ABSOLUTE=1
+int32 index
+# Angle in radians. Positive relative angles rotate counterclockwise.
 float64 angle
 ---
 bool success

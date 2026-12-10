@@ -6,7 +6,9 @@ Shared goal, result, and feedback types for robot-specific operations.
 Feedback reports each arm's position separately. ROSIDL generates the types
 used by action clients and servers.
 
-`Spin` takes a signed relative yaw in radians. Feedback and results report
+`Spin` takes an angle in radians. Set `index: 0` for a relative turn or
+`index: 1` for an absolute yaw target in the worker's odometry frame.
+Absolute turns take the shortest path. Feedback and results report
 the measured yaw change so a mission can calculate a return turn. Its outcome
 is `SUCCEEDED`, `CANCELED`, `TIMED_OUT`, `STALLED`, or `ODOMETRY_LOST`.
 
