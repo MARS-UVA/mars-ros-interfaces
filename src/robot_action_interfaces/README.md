@@ -6,6 +6,10 @@ Shared goal, result, and feedback types for robot-specific operations.
 Feedback reports each arm's position separately. ROSIDL generates the types
 used by action clients and servers.
 
+`EmptyDrums` takes Bruno's index (0), front and back drum selections, a duration
+in seconds, and a positive normalized speed (default 1.0). Its result reports
+success and its feedback reports the current phase.
+
 `Spin` takes an angle in radians. Set `index: 0` for a relative turn or
 `index: 1` for an absolute yaw target in the worker's odometry frame.
 Absolute turns take the shortest path. Feedback and results report

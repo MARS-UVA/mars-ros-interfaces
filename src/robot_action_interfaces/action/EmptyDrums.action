@@ -1,0 +1,12 @@
+# Bruno is the only supported robot.
+int32 BRUNO_INDEX=0
+int32 index
+bool front_drum
+bool back_drum
+float64 duration_sec
+# Positive normalized speed in the emptying direction.
+float64 speed 1.0
+---
+bool success
+---
+string phase
