@@ -5,6 +5,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
+  "action/DriveStraight.action"
   "action/EmptyDrums.action"
   "action/RaiseArms.action"
   "action/Spin.action"

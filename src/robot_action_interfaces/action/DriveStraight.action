@@ -1,0 +1,9 @@
+# Distance in meters along the initial heading. Negative values drive in reverse.
+float64 distance
+---
+bool success
+float64 traveled_distance
+string outcome
+---
+# Signed displacement along the initial heading, in meters.
+float64 traveled_distance
