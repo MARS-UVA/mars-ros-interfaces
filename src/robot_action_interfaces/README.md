@@ -20,11 +20,13 @@ the measured yaw change so a mission can calculate a return turn. Its outcome
 is `SUCCEEDED`, `CANCELED`, `TIMED_OUT`, `STALLED`, `ODOMETRY_LOST`, or
 `FRAME_UNAVAILABLE`.
 
-`DriveStraight` takes a signed `distance` in meters along the robot's initial
-heading. Positive values drive forward and negative values drive in reverse.
-Feedback and results report signed `traveled_distance`. The result also
-reports success and an outcome such as `SUCCEEDED`, `CANCELED`,
-`TIMED_OUT`, or `ODOMETRY_LOST`.
+`DriveStraight` takes a signed `distance` in meters along the initial heading.
+Positive values drive forward and negative values drive in reverse. Leave
+`target_y_frame` empty to drive that distance. Set it to a frame such as
+`map` to stop at `target_y` in meters in that frame. In this mode the sign of
+`distance` selects direction and its magnitude limits travel. Reaching the
+limit before the target reports `DISTANCE_LIMIT`. Feedback and results
+report signed `traveled_distance` in both modes.
 
 From the root of the ROS 2 Jazzy workspace:
 
@@ -32,6 +34,7 @@ From the root of the ROS 2 Jazzy workspace:
 colcon build --packages-select robot_action_interfaces
 source install/local_setup.bash
 ros2 interface show robot_action_interfaces/action/RaiseArms
+ros2 interface show robot_action_interfaces/action/DriveStraight
 ```
 
 The command should print the goal, result, and feedback fields. It requires

@@ -1,5 +1,9 @@
 # Distance in meters along the initial heading. Negative values drive in reverse.
 float64 distance
+# Set target_y_frame to stop at target_y (meters) in that frame. In this mode
+# distance sets the direction and maximum travel. An empty frame uses distance only.
+string target_y_frame
+float64 target_y
 ---
 bool success
 float64 traveled_distance
