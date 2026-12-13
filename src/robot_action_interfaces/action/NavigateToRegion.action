@@ -1,0 +1,9 @@
+# Center of the arrival region. The header frame defines the X and Y axes.
+geometry_msgs/PoseStamped target_pose
+robot_action_interfaces/GoalTolerance tolerance
+---
+bool success
+string outcome
+---
+# Robot pose in the target frame.
+geometry_msgs/PoseStamped current_pose

@@ -28,14 +28,44 @@ Positive values drive forward and negative values drive in reverse. Leave
 limit before the target reports `DISTANCE_LIMIT`. Feedback and results
 report signed `traveled_distance` in both modes.
 
-From the root of the ROS 2 Jazzy workspace:
+## Navigation regions
+
+`NavigateToRegion` pairs a `geometry_msgs/PoseStamped` target with a
+`GoalTolerance` supplied by the caller. The X and Y limits are measured in
+meters along the axes of `target_pose.header.frame_id`. Both absolute errors
+must be within their respective limits. Rotating the target leaves the
+rectangle aligned with the same frame.
+
+For example, this goal allows 15 cm of X error and 50 cm of Y error in
+`map`, with any final heading.
+
+```yaml
+target_pose:
+  header: {frame_id: map}
+  pose:
+    position: {x: 5.38, y: 2.30}
+    orientation: {w: 1.0}
+tolerance: {x: 0.15, y: 0.50, require_heading: false}
+```
+
+Set `require_heading` to true and supply `yaw` in radians to bound the
+shortest angular difference from the target heading. Feedback reports
+`current_pose` in the target frame. The result contains `success` and
+`outcome`. This package defines the types only and starts no action server.
+
+## Verify generated interfaces
+
+Run these commands from the root of a sourced ROS 2 Jazzy workspace.
 
 ```bash
-colcon build --packages-select robot_action_interfaces
+colcon build --symlink-install --packages-select robot_action_interfaces
 source install/local_setup.bash
+ros2 interface show robot_action_interfaces/msg/GoalTolerance
+ros2 interface show robot_action_interfaces/action/NavigateToRegion
 ros2 interface show robot_action_interfaces/action/RaiseArms
 ros2 interface show robot_action_interfaces/action/DriveStraight
 ```
 
-The command should print the goal, result, and feedback fields. It requires
-the Jazzy environment and works without Gazebo or hardware.
+Check that the navigation goal includes `target_pose` and a nested `tolerance`
+with `x`, `y`, `yaw`, and `require_heading` fields. These checks work without
+Gazebo or hardware.
